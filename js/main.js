@@ -12,7 +12,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const setTheme = (theme) => {
         const isDark = theme === 'dark';
-        document.documentElement.toggleAttribute('data-theme', isDark);
+
+        if (isDark) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+        }
+
         localStorage.setItem('theme', theme);
 
         if (themeToggle) {

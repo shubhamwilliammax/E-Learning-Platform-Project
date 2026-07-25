@@ -509,6 +509,13 @@ html {
     color: var(--text-slate-400) !important;
 }
 
+[data-theme="dark"] .btn-light,
+[data-theme="dark"] .btn-outline-light,
+[data-theme="dark"] .btn-light i,
+[data-theme="dark"] .btn-outline-light i {
+    color: var(--text-slate-900) !important;
+}
+
 [data-theme="dark"] .border-white,
 [data-theme="dark"] .border-light,
 [data-theme="dark"] .border-slate-200 {
