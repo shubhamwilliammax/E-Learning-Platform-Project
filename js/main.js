@@ -43,6 +43,79 @@ document.addEventListener('DOMContentLoaded', () => {
         setTheme(nextTheme);
     });
 
+    const body = document.body;
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobileDrawerOverlay = document.getElementById('mobileDrawerOverlay');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawerClose = document.getElementById('mobileDrawerClose');
+    const drawerThemeToggle = document.getElementById('drawerThemeToggle');
+
+    const focusableDrawerSelectors = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    const getDrawerFocusable = () => {
+        if (!mobileDrawer) return [];
+        return Array.from(mobileDrawer.querySelectorAll(focusableDrawerSelectors));
+    };
+
+    const handleDrawerKeydown = (event) => {
+        if (!mobileDrawer?.classList.contains('open')) return;
+
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            closeDrawer();
+            return;
+        }
+
+        if (event.key === 'Tab') {
+            const focusable = getDrawerFocusable();
+            if (!focusable.length) return;
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        }
+    };
+
+    const openDrawer = () => {
+        mobileDrawer?.classList.add('open');
+        mobileDrawerOverlay?.classList.add('open');
+        body.classList.add('drawer-open');
+        mobileDrawer?.setAttribute('aria-hidden', 'false');
+        document.addEventListener('keydown', handleDrawerKeydown);
+
+        const focusable = getDrawerFocusable();
+        if (focusable.length) focusable[0].focus();
+    };
+
+    const closeDrawer = () => {
+        mobileDrawer?.classList.remove('open');
+        mobileDrawerOverlay?.classList.remove('open');
+        body.classList.remove('drawer-open');
+        mobileDrawer?.setAttribute('aria-hidden', 'true');
+        document.removeEventListener('keydown', handleDrawerKeydown);
+        mobileMenuBtn?.focus();
+    };
+
+    mobileMenuBtn?.addEventListener('click', openDrawer);
+    mobileDrawerClose?.addEventListener('click', closeDrawer);
+    mobileDrawerOverlay?.addEventListener('click', closeDrawer);
+    drawerThemeToggle?.addEventListener('click', () => {
+        themeToggle?.click();
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 992) {
+            closeDrawer();
+        }
+    });
+
     // 3. Sticky Navbar & Back to Top
     const updateScrollUI = () => {
         const scrollY = window.scrollY;

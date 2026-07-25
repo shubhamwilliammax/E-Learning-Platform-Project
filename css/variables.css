@@ -1,0 +1,58 @@
+/* css/variables.css */
+:root {
+    --primary: #2563EB;
+    --primary-hover: #1D4ED8;
+    --primary-subtle: #EFF6FF;
+    --secondary: #4F46E5;
+    --secondary-subtle: #EEF2FF;
+    --accent: #06B6D4;
+    --accent-subtle: #ECFEFF;
+    --success: #10B981;
+    --success-subtle: #ECFDF5;
+    --warning: #F59E0B;
+    --bg-main: #F8FAFC;
+    --bg-card: #FFFFFF;
+    --bg-slate-50: #F8FAFC;
+    --bg-slate-900: #0F172A;
+    --text-slate-900: #0F172A;
+    --text-slate-800: #1E293B;
+    --text-slate-700: #334155;
+    --text-slate-600: #475569;
+    --text-slate-500: #64748B;
+    --text-slate-400: #94A3B8;
+    --text-slate-300: #CBD5E1;
+    --text-slate-200: #E2E8F0;
+    --border-color: #E2E8F0;
+    --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+    --card-shadow-hover: 0 20px 35px -5px rgba(0, 0, 0, 0.1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --social-btn-bg: #ffffff;
+    --social-btn-color: var(--primary);
+    --social-btn-border: rgba(37, 99, 235, 0.15);
+    --social-btn-hover-bg: var(--primary);
+    --social-btn-hover-color: #ffffff;
+    --social-btn-focus: rgba(37, 99, 235, 0.22);
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --menu-icon: #1E293B;
+    --drawer-bg: #FFFFFF;
+    --drawer-border: rgba(15, 23, 42, 0.08);
+    --drawer-shadow: 0 32px 64px rgba(15, 23, 42, 0.12);
+    --drawer-text: #1E293B;
+    --drawer-secondary: #64748B;
+    --drawer-hover: #EFF6FF;
+    --drawer-active: #DBEAFE;
+    --drawer-icon: #1E293B;
+
+    /* Form / input theming */
+    --text-primary: var(--text-slate-900);
+    --text-secondary: var(--text-slate-700);
+    --label-color: var(--text-slate-700);
+    --placeholder: var(--text-slate-400);
+    --input-bg: #FFFFFF;
+    --input-border: var(--border-color);
+    --input-text: var(--text-slate-900);
+    --input-focus-border: var(--primary);
+    --input-focus-shadow: rgba(37, 99, 235, 0.15);
+    --icon-color: var(--menu-icon);
+}

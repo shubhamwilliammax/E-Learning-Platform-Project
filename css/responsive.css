@@ -1,17 +1,21 @@
 /* css/responsive.css */
-/* Responsive Overrides */
+@media (min-width: 992px) {
+    .mobile-menu-btn,
+    .mobile-drawer,
+    .mobile-drawer-overlay {
+        display: none !important;
+    }
+}
+
 @media (max-width: 991.98px) {
-    .mt-nav {
-        margin-top: 68px;
+    .navbar-nav {
+        gap: 0.75rem;
     }
-    .hero-section {
-        text-align: center;
-    }
-    .hero-section .d-flex {
-        justify-content: center;
-    }
-    .avatar-group {
-        justify-content: center;
+}
+
+@media (min-width: 768px) {
+    .timeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -19,6 +23,7 @@
     .display-4 {
         font-size: 2.25rem;
     }
+
     .hero-card-glass {
         position: static !important;
         transform: none !important;
