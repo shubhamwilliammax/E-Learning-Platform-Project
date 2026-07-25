@@ -146,6 +146,14 @@ body {
     color: var(--text-slate-700);
 }
 
+.section-header {
+    max-width: 620px;
+}
+
+.section-header--wide {
+    max-width: 650px;
+}
+
 .btn-icon:hover {
     color: var(--primary);
 }
@@ -441,14 +449,10 @@ html {
 
 
 /* Dark mode utility overrides */
-[data-theme="dark"] .bg-white {
-    background-color: var(--bg-card) !important;
-}
-
-[data-theme="dark"] .bg-light {
-    background-color: var(--bg-slate-50) !important;
-}
-
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .bg-light,
+[data-theme="dark"] .bg-slate-50,
+[data-theme="dark"] .bg-theme-card,
 [data-theme="dark"] .card,
 [data-theme="dark"] .category-card,
 [data-theme="dark"] .feature-card,
@@ -456,13 +460,10 @@ html {
 [data-theme="dark"] .stat-card,
 [data-theme="dark"] .about-hero-card,
 [data-theme="dark"] .course-hero-card,
-[data-theme="dark"] .hero-card-glass,
-[data-theme="dark"] .bg-white,
-[data-theme="dark"] .bg-light,
-[data-theme="dark"] .bg-slate-50,
-[data-theme="dark"] .bg-theme-card {
+[data-theme="dark"] .hero-card-glass {
     background-color: var(--bg-card) !important;
     border-color: var(--border-color) !important;
+    color: #ffffff !important;
 }
 
 [data-theme="dark"] body,
@@ -476,28 +477,6 @@ html {
 [data-theme="dark"] h5,
 [data-theme="dark"] h6 {
     color: var(--text-slate-900) !important;
-}
-
-[data-theme="dark"] .card,
-[data-theme="dark"] .category-card,
-[data-theme="dark"] .feature-card,
-[data-theme="dark"] .timeline-item,
-[data-theme="dark"] .stat-card,
-[data-theme="dark"] .about-hero-card,
-[data-theme="dark"] .course-hero-card,
-[data-theme="dark"] .hero-card-glass {
-    color: #ffffff !important;
-}
-
-[data-theme="dark"] .card,
-[data-theme="dark"] .category-card,
-[data-theme="dark"] .feature-card,
-[data-theme="dark"] .timeline-item,
-[data-theme="dark"] .stat-card,
-[data-theme="dark"] .about-hero-card,
-[data-theme="dark"] .course-hero-card,
-[data-theme="dark"] .hero-card-glass {
-    color: #ffffff !important;
 }
 
 [data-theme="dark"] .text-muted,

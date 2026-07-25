@@ -5,63 +5,53 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Hide Preloader
     const preloader = document.getElementById('preloader');
+    const themeToggle = document.getElementById('themeToggle');
+    const navbar = document.getElementById('mainNavbar');
+    const backToTopBtn = document.getElementById('backToTop');
+
+    const setTheme = (theme) => {
+        const isDark = theme === 'dark';
+        document.documentElement.toggleAttribute('data-theme', isDark);
+        localStorage.setItem('theme', theme);
+
+        if (themeToggle) {
+            themeToggle.innerHTML = isDark
+                ? '<i class="bi bi-sun-fill text-warning"></i>'
+                : '<i class="bi bi-moon-stars-fill"></i>';
+        }
+    };
+
+    // 1. Hide Preloader
     if (preloader) {
-        window.addEventListener('load', () => {
-            preloader.classList.add('fade-out');
-        });
-        // Fallback hide
+        window.addEventListener('load', () => preloader.classList.add('fade-out'));
         setTimeout(() => preloader.classList.add('fade-out'), 1000);
     }
 
     // 2. Dark Mode Toggle
-    const themeToggle = document.getElementById('themeToggle');
-    const currentTheme = localStorage.getItem('theme') || 'light';
-
-    if (currentTheme === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        themeToggle.innerHTML = '<i class="bi bi-sun-fill text-warning"></i>';
-    }
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    setTheme(savedTheme);
 
     themeToggle?.addEventListener('click', () => {
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        if (isDark) {
-            document.documentElement.removeAttribute('data-theme');
-            localStorage.setItem('theme', 'light');
-            themeToggle.innerHTML = '<i class="bi bi-moon-stars-fill"></i>';
-        } else {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            localStorage.setItem('theme', 'dark');
-            themeToggle.innerHTML = '<i class="bi bi-sun-fill text-warning"></i>';
-        }
+        const nextTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        setTheme(nextTheme);
     });
 
-    // 3. Sticky Navbar Shadow on Scroll
-    const navbar = document.getElementById('mainNavbar');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 20) {
-            navbar?.classList.add('shadow-sm');
-        } else {
-            navbar?.classList.remove('shadow-sm');
-        }
-    });
+    // 3. Sticky Navbar & Back to Top
+    const updateScrollUI = () => {
+        const scrollY = window.scrollY;
+        navbar?.classList.toggle('shadow-sm', scrollY > 20);
+        backToTopBtn?.classList.toggle('d-none', scrollY <= 300);
+    };
 
-    // 4. Back to Top Button
-    const backToTopBtn = document.getElementById('backToTop');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 300) {
-            backToTopBtn?.classList.remove('d-none');
-        } else {
-            backToTopBtn?.classList.add('d-none');
-        }
-    });
+    updateScrollUI();
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
 
     backToTopBtn?.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // 5. Courses Page Search, Filter & Pagination
+    // 4. Courses Page Search, Filter & Pagination
     const courseSearch = document.getElementById('courseSearch');
     const courseCards = Array.from(document.querySelectorAll('.course-card-item'));
     const filterChips = Array.from(document.querySelectorAll('.filter-chip'));
