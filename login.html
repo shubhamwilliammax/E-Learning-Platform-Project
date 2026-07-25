@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EduPulse Login - Access your courses, certificates, and learner dashboard." />
+    <meta name="keywords" content="login, sign in, education, online courses, learner account" />
+    <title>EduPulse | Login</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="login">
+
+    <!-- Preloader -->
+    <div id="preloader" class="preloader">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading EduPulse...</span>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg fixed-top nav-glass" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <i class="bi bi-mortarboard-fill text-primary fs-3"></i>
+                <span class="fw-bold fs-4 text-slate-800">Edu<span class="text-primary">Pulse</span></span>
+            </a>
+
+            <div class="d-flex align-items-center gap-2 order-lg-3">
+                <button class="theme-toggle-btn btn btn-icon" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="bi bi-moon-stars-fill"></i>
+                </button>
+
+                <a href="register.html" class="btn btn-primary px-4 rounded-pill d-none d-md-inline-block">Register</a>
+
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse order-lg-2" id="navbarContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3 fw-medium">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="courses.html">Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex d-md-none flex-column gap-2 mt-3 pt-3 border-top">
+                    <a href="register.html" class="btn btn-primary w-100 rounded-pill">Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="mt-nav">
+
+        <!-- Login Hero -->
+        <section class="py-5 bg-slate-50">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <span class="text-primary fw-semibold text-uppercase tracking-wider">Welcome Back</span>
+                        <h1 class="display-5 fw-bold text-slate-900 mt-3">Sign in to continue your learning journey.</h1>
+                        <p class="text-slate-600 fs-5 mt-4">Access your enrolled courses, progress dashboard, certificates, and community resources with a secure login.</p>
+                        <div class="row g-3 mt-5">
+                            <div class="col-sm-6">
+                                <div class="card category-card border-0 shadow-sm rounded-4 p-4 h-100">
+                                    <h6 class="fw-bold mb-2">Secure Access</h6>
+                                    <p class="text-slate-600 mb-0">Your account is protected with strong authentication and learner privacy controls.</p>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="card category-card border-0 shadow-sm rounded-4 p-4 h-100">
+                                    <h6 class="fw-bold mb-2">Instant Progress</h6>
+                                    <p class="text-slate-600 mb-0">Pick up where you left off and continue training without interruptions.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card border-0 shadow-lg rounded-4 p-4 p-lg-5">
+                            <div class="text-center mb-4">
+                                <h2 class="fw-bold text-slate-900">Login to EduPulse</h2>
+                                <p class="text-slate-600 mb-0">Enter your details to sign in to your learner account.</p>
+                            </div>
+                            <form>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="email">Email address</label>
+                                    <input type="email" class="form-control form-control-lg" id="email" placeholder="you@example.com">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="password">Password</label>
+                                    <input type="password" class="form-control form-control-lg" id="password" placeholder="Enter your password">
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="rememberMe">
+                                        <label class="form-check-label text-slate-600" for="rememberMe">Remember me</label>
+                                    </div>
+                                    <a href="forgot-password.html" class="text-primary fw-semibold">Forgot password?</a>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill">Sign In</button>
+                            </form>
+                            <div class="text-center mt-4">
+                                <p class="mb-3 text-slate-600">Or continue with</p>
+                                <div class="d-flex gap-2 justify-content-center flex-wrap">
+                                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4 py-2"><i class="bi bi-google me-2"></i>Google</button>
+                                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4 py-2"><i class="bi bi-facebook me-2"></i>Facebook</button>
+                                </div>
+                            </div>
+                            <div class="text-center mt-4">
+                                <p class="mb-0 text-slate-600">New to EduPulse? <a href="register.html" class="text-primary fw-semibold">Create an account</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Benefits -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-md-6 col-xl-3">
+                        <div class="card category-card border-0 shadow-sm rounded-4 p-4 h-100">
+                            <div class="icon-circle bg-primary-subtle text-primary mb-3">
+                                <i class="bi bi-award-fill fs-3"></i>
+                            </div>
+                            <h5 class="fw-bold">Verified Certificates</h5>
+                            <p class="text-slate-600 mb-0">Keep your certifications and progress in one secure place.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xl-3">
+                        <div class="card category-card border-0 shadow-sm rounded-4 p-4 h-100">
+                            <div class="icon-circle bg-secondary-subtle text-secondary mb-3">
+                                <i class="bi bi-people-fill fs-3"></i>
+                            </div>
+                            <h5 class="fw-bold">Community Support</h5>
+                            <p class="text-slate-600 mb-0">Engage with learners and mentors across every course.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xl-3">
+                        <div class="card category-card border-0 shadow-sm rounded-4 p-4 h-100">
+                            <div class="icon-circle bg-success-subtle text-success mb-3">
+                                <i class="bi bi-lightning-fill fs-3"></i>
+                            </div>
+                            <h5 class="fw-bold">Instant Updates</h5>
+                            <p class="text-slate-600 mb-0">Receive notifications on new lessons, offers, and course launches.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xl-3">
+                        <div class="card category-card border-0 shadow-sm rounded-4 p-4 h-100">
+                            <div class="icon-circle bg-accent-subtle text-accent mb-3">
+                                <i class="bi bi-bar-chart-line-fill fs-3"></i>
+                            </div>
+                            <h5 class="fw-bold">Progress Tracking</h5>
+                            <p class="text-slate-600 mb-0">See your course completion, learning streaks, and milestones at a glance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 pt-5 pb-4 border-top border-slate-800">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-4 col-md-6">
+                    <a class="d-flex align-items-center gap-2 text-decoration-none mb-3" href="index.html">
+                        <i class="bi bi-mortarboard-fill text-primary fs-3"></i>
+                        <span class="fw-bold fs-4 text-white">Edu<span class="text-primary">Pulse</span></span>
+                    </a>
+                    <p class="text-slate-400 mb-4">Empowering learners worldwide through quality education, interactive experiences, and career guidance.</p>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn btn-icon btn-sm btn-outline-light rounded-circle" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="btn btn-icon btn-sm btn-outline-light rounded-circle" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="btn btn-icon btn-sm btn-outline-light rounded-circle" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="btn btn-icon btn-sm btn-outline-light rounded-circle" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="text-white fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a href="index.html" class="text-slate-400 text-decoration-none hover-white">Home</a></li>
+                        <li><a href="courses.html" class="text-slate-400 text-decoration-none hover-white">Courses</a></li>
+                        <li><a href="about.html" class="text-slate-400 text-decoration-none hover-white">About Us</a></li>
+                        <li><a href="contact.html" class="text-slate-400 text-decoration-none hover-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-white fw-bold mb-3">Top Categories</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a href="courses.html" class="text-slate-400 text-decoration-none hover-white">Web Development</a></li>
+                        <li><a href="courses.html" class="text-slate-400 text-decoration-none hover-white">UI/UX Design</a></li>
+                        <li><a href="courses.html" class="text-slate-400 text-decoration-none hover-white">Data Science</a></li>
+                        <li><a href="courses.html" class="text-slate-400 text-decoration-none hover-white">Digital Marketing</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-white fw-bold mb-3">Contact Support</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 fs-7">
+                        <li><i class="bi bi-geo-alt text-primary me-2"></i> 100 Innovation Way, Tech Suite 400</li>
+                        <li><i class="bi bi-envelope text-primary me-2"></i> support@edupulse.com</li>
+                        <li><i class="bi bi-telephone text-primary me-2"></i> +1 (800) 555-0199</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-4 border-top border-slate-800 fs-7">
+                <p class="mb-2 mb-md-0">&copy; 2026 EduPulse Inc. All rights reserved.</p>
+                <div class="d-flex gap-3">
+                    <a href="privacy.html" class="text-slate-400 text-decoration-none hover-white">Privacy Policy</a>
+                    <a href="terms.html" class="text-slate-400 text-decoration-none hover-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="btn btn-primary btn-icon rounded-circle shadow-lg position-fixed bottom-0 end-0 m-4 d-none" aria-label="Back to top">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- Custom Scripts -->
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
