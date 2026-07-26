@@ -1,0 +1,112 @@
+<nav class="navbar navbar-expand-lg fixed-top nav-glass" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'home' %}">
+                <i class="bi bi-mortarboard-fill text-primary fs-3"></i>
+                <span class="fw-bold fs-4 text-slate-800">Edu<span class="text-primary">Pulse</span></span>
+            </a>
+
+            <div class="d-flex align-items-center gap-2 order-lg-3">
+                <button class="theme-toggle-btn btn btn-icon" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="bi bi-moon-stars-fill"></i>
+                </button>
+
+                <div class="d-none d-md-flex align-items-center gap-2 ms-2">
+                    <a href="{% url 'login' %}" class="btn btn-outline-primary px-4 rounded-pill">Login</a>
+                    <a href="{% url 'register' %}" class="btn btn-primary px-4 rounded-pill">Register</a>
+                </div>
+
+                <button class="mobile-menu-btn btn btn-icon d-lg-none" id="mobileMenuBtn" type="button" aria-controls="mobileDrawer" aria-expanded="false" aria-label="Open navigation drawer">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse order-lg-2" id="navbarContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3 fw-medium">
+                    <li class="nav-item">
+                        <a class="nav-link{% if request.resolver_match.url_name == 'home' %} active{% endif %}" href="{% url 'home' %}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link{% if request.resolver_match.url_name == 'courses' %} active{% endif %}" href="{% url 'courses' %}">Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link{% if request.resolver_match.url_name == 'about' %} active{% endif %}" href="{% url 'about' %}">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link{% if request.resolver_match.url_name == 'contact' %} active{% endif %}" href="{% url 'contact' %}">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex d-md-none flex-column gap-2 mt-3 pt-3 border-top">
+                    <a href="{% url 'login' %}" class="btn btn-outline-primary w-100 rounded-pill">Login</a>
+                    <a href="{% url 'register' %}" class="btn btn-primary w-100 rounded-pill">Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mobileDrawerOverlay" class="mobile-drawer-overlay" aria-hidden="true"></div>
+    <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true" aria-labelledby="mobileDrawerLabel" role="dialog">
+        <div class="mobile-drawer-panel">
+            <div class="mobile-drawer-header">
+                <div class="drawer-brand d-flex align-items-center gap-2">
+                    <i class="bi bi-mortarboard-fill text-primary fs-4"></i>
+                    <span class="fw-bold fs-5">EduPulse</span>
+                </div>
+                <button class="mobile-drawer-close btn btn-icon" id="mobileDrawerClose" aria-label="Close navigation drawer">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <nav class="mobile-drawer-nav" aria-label="Mobile main navigation">
+                <a href="{% url 'home' %}" class="drawer-link{% if request.resolver_match.url_name == 'home' %} active{% endif %}"{% if request.resolver_match.url_name == 'home' %} aria-current="page"{% endif %}>
+                    <i class="bi bi-house-door-fill"></i>
+                    <span class="link-text">Home</span>
+                </a>
+                <a href="{% url 'courses' %}" class="drawer-link{% if request.resolver_match.url_name == 'courses' %} active{% endif %}"{% if request.resolver_match.url_name == 'courses' %} aria-current="page"{% endif %}>
+                    <i class="bi bi-book-half"></i>
+                    <span class="link-text">Courses</span>
+                </a>
+                <a href="{% url 'about' %}" class="drawer-link{% if request.resolver_match.url_name == 'about' %} active{% endif %}"{% if request.resolver_match.url_name == 'about' %} aria-current="page"{% endif %}>
+                    <i class="bi bi-info-circle-fill"></i>
+                    <span class="link-text">About</span>
+                </a>
+                <a href="{% url 'contact' %}" class="drawer-link{% if request.resolver_match.url_name == 'contact' %} active{% endif %}"{% if request.resolver_match.url_name == 'contact' %} aria-current="page"{% endif %}>
+                    <i class="bi bi-telephone-fill"></i>
+                    <span class="link-text">Contact</span>
+                </a>
+                <a href="{% url 'login' %}" class="drawer-link">
+                    <i class="bi bi-lock-fill"></i>
+                    <span class="link-text">Login</span>
+                </a>
+                <a href="{% url 'register' %}" class="drawer-link">
+                    <i class="bi bi-pencil-square"></i>
+                    <span class="link-text">Register</span>
+                </a>
+            </nav>
+
+            <div class="mobile-drawer-bottom">
+                <button type="button" class="drawer-toggle-theme btn btn-outline-secondary w-100 d-flex align-items-center justify-content-between gap-2" id="drawerThemeToggle">
+                    <span>Dark mode</span>
+                    <i class="bi bi-moon-stars-fill"></i>
+                </button>
+
+                <div class="drawer-divider"></div>
+
+                <div class="drawer-socials">
+                    <a href="#" class="btn btn-icon btn-outline-secondary" aria-label="Facebook">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                    <a href="#" class="btn btn-icon btn-outline-secondary" aria-label="Twitter">
+                        <i class="bi bi-twitter-x"></i>
+                    </a>
+                    <a href="#" class="btn btn-icon btn-outline-secondary" aria-label="LinkedIn">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+                    <a href="#" class="btn btn-icon btn-outline-secondary" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                </div>
+
+                <p class="drawer-copy text-secondary mb-0 mt-3">&copy; 2026 EduPulse</p>
+            </div>
+        </div>
+    </aside>
