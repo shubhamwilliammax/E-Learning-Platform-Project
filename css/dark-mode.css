@@ -37,8 +37,14 @@
     --input-bg: var(--bg-card);
     --input-border: var(--border-color);
     --input-text: var(--text-slate-900);
+    --input-placeholder: var(--text-slate-400);
+    --input-focus: var(--primary);
     --input-focus-border: var(--primary);
     --input-focus-shadow: rgba(37, 99, 235, 0.2);
+    --input-disabled-bg: var(--bg-card);
+    --input-disabled-text: var(--text-slate-400);
+    --input-option-bg: var(--bg-card);
+    --input-option-text: var(--input-text);
     --icon-color: var(--drawer-icon);
     --border-color: #334155;
     --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
@@ -59,8 +65,8 @@
 [data-theme="dark"] .about-hero-card,
 [data-theme="dark"] .course-hero-card,
 [data-theme="dark"] .hero-card-glass {
-    background-color: var(--bg-card) !important;
-    border-color: var(--border-color) !important;
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
 }
 
 [data-theme="dark"] body,
@@ -71,7 +77,7 @@
 [data-theme="dark"] h4,
 [data-theme="dark"] h5,
 [data-theme="dark"] h6 {
-    color: var(--text-slate-900) !important;
+    color: var(--text-slate-900);
 }
 
 [data-theme="dark"] .text-muted,
@@ -79,30 +85,40 @@
 [data-theme="dark"] .text-slate-600,
 [data-theme="dark"] .text-slate-500,
 [data-theme="dark"] .text-slate-400,
+[data-theme="dark"] .text-secondary,
 [data-theme="dark"] .text-body,
 [data-theme="dark"] .lead,
 [data-theme="dark"] p,
 [data-theme="dark"] .card-text,
 [data-theme="dark"] .fs-7 {
-    color: var(--text-slate-300) !important;
+    color: var(--text-slate-300);
+}
+
+[data-theme="dark"] .text-white,
+[data-theme="dark"] .text-light {
+    color: var(--text-slate-900);
+}
+
+[data-theme="dark"] .text-white-50 {
+    color: rgba(248, 250, 252, 0.65);
 }
 
 [data-theme="dark"] .text-white-75 {
-    color: rgba(248, 250, 252, 0.85) !important;
+    color: rgba(248, 250, 252, 0.85);
 }
 
 [data-theme="dark"] .navbar-brand .text-slate-800,
 [data-theme="dark"] .navbar-brand span.text-slate-800 {
-    color: var(--text-slate-900) !important;
+    color: var(--text-slate-900);
 }
 
 [data-theme="dark"] .input-group-text,
 [data-theme="dark"] .input-group-text i {
-    color: var(--text-slate-400) !important;
+    color: var(--text-slate-400);
 }
 
 [data-theme="dark"] .border-white,
 [data-theme="dark"] .border-light,
 [data-theme="dark"] .border-slate-200 {
-    border-color: var(--border-color) !important;
+    border-color: var(--border-color);
 }

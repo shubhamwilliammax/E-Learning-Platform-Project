@@ -3,7 +3,7 @@
     .mobile-menu-btn,
     .mobile-drawer,
     .mobile-drawer-overlay {
-        display: none !important;
+        display: none;
     }
 }
 
@@ -25,8 +25,8 @@
     }
 
     .hero-card-glass {
-        position: static !important;
-        transform: none !important;
+        position: static;
+        transform: none;
         margin-top: 1rem;
     }
 }

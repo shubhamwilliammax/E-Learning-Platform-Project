@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const setTheme = (theme) => {
         const isDark = theme === 'dark';
+        const normalizedTheme = isDark ? 'dark' : 'light';
 
         if (isDark) {
             document.documentElement.setAttribute('data-theme', 'dark');
@@ -19,12 +20,15 @@ document.addEventListener('DOMContentLoaded', () => {
             document.documentElement.removeAttribute('data-theme');
         }
 
-        localStorage.setItem('theme', theme);
+        document.documentElement.setAttribute('data-color-scheme', normalizedTheme);
+        localStorage.setItem('theme', normalizedTheme);
 
         if (themeToggle) {
             themeToggle.innerHTML = isDark
                 ? '<i class="bi bi-sun-fill text-warning"></i>'
                 : '<i class="bi bi-moon-stars-fill"></i>';
+            themeToggle.setAttribute('aria-pressed', String(isDark));
+            themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
         }
     };
 
@@ -49,6 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileDrawerClose = document.getElementById('mobileDrawerClose');
     const drawerThemeToggle = document.getElementById('drawerThemeToggle');
+    let drawerIsOpen = false;
 
     const focusableDrawerSelectors = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -58,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const handleDrawerKeydown = (event) => {
-        if (!mobileDrawer?.classList.contains('open')) return;
+        if (!drawerIsOpen) return;
 
         if (event.key === 'Escape') {
             event.preventDefault();
@@ -84,10 +89,12 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const openDrawer = () => {
+        drawerIsOpen = true;
         mobileDrawer?.classList.add('open');
         mobileDrawerOverlay?.classList.add('open');
         body.classList.add('drawer-open');
         mobileDrawer?.setAttribute('aria-hidden', 'false');
+        mobileMenuBtn?.setAttribute('aria-expanded', 'true');
         document.addEventListener('keydown', handleDrawerKeydown);
 
         const focusable = getDrawerFocusable();
@@ -95,10 +102,12 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const closeDrawer = () => {
+        drawerIsOpen = false;
         mobileDrawer?.classList.remove('open');
         mobileDrawerOverlay?.classList.remove('open');
         body.classList.remove('drawer-open');
         mobileDrawer?.setAttribute('aria-hidden', 'true');
+        mobileMenuBtn?.setAttribute('aria-expanded', 'false');
         document.removeEventListener('keydown', handleDrawerKeydown);
         mobileMenuBtn?.focus();
     };
@@ -183,6 +192,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const end = start + itemsPerPage;
         const shownCourses = filteredCourses.slice(start, end);
 
+        if (activePage > Math.ceil(filteredCourses.length / itemsPerPage)) {
+            activePage = 1;
+        }
+
         courseCards.forEach((card) => {
             if (shownCourses.includes(card)) {
                 card.classList.remove('d-none');
@@ -199,9 +212,6 @@ document.addEventListener('DOMContentLoaded', () => {
             courseEmptyState.classList.toggle('d-none', filteredCourses.length > 0);
         }
 
-        if (activePage > Math.ceil(filteredCourses.length / itemsPerPage)) {
-            activePage = 1;
-        }
         renderPagination(filteredCourses);
     };
 

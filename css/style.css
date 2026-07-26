@@ -7,6 +7,32 @@ body {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+body.drawer-open {
+    overflow: hidden;
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.bg-white {
+    background-color: var(--bg-card) !important;
+}
+
+.bg-light {
+    background-color: var(--bg-card) !important;
+}
+
+.text-white {
+    color: var(--text-slate-900) !important;
+}
+
+.text-white-50,
+.text-white-75 {
+    color: var(--text-slate-300) !important;
+}
+
 .mt-nav {
     margin-top: 76px;
 }
@@ -43,7 +69,7 @@ body {
 
 .about-hero,
 .contact-hero {
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(6, 182, 212, 0.08));
+    background: var(--gradient-soft);
 }
 
 .about-hero-card,

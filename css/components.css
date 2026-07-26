@@ -14,7 +14,7 @@
 }
 
 .nav-link.active, .nav-link:hover {
-    color: var(--primary) !important;
+    color: var(--primary);
 }
 
 .nav-link.active::after {
@@ -223,7 +223,7 @@
 
 .btn-icon i,
 .btn-icon svg {
-    color: inherit !important;
+    color: inherit;
     font-size: 1.1rem;
 }
 
@@ -236,14 +236,14 @@
 .btn-icon.btn-light,
 .btn-icon.btn-outline-light {
     background-color: var(--social-btn-bg);
-    color: var(--social-btn-color) !important;
+    color: var(--social-btn-color);
     border-color: var(--social-btn-border);
 }
 
 .btn-icon.btn-light:hover,
 .btn-icon.btn-outline-light:hover {
     background-color: var(--social-btn-hover-bg);
-    color: var(--social-btn-hover-color) !important;
+    color: var(--social-btn-hover-color);
     border-color: var(--social-btn-hover-bg);
 }
 
@@ -259,14 +259,14 @@
 }
 
 .gradient-text {
-    background: linear-gradient(135deg, #3B82F6 0%, #6366F1 100%);
+    background: var(--gradient-primary);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 .bg-gradient-primary {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    background: var(--gradient-primary);
 }
 
 .icon-shape {
@@ -291,70 +291,100 @@
     font-weight: 600;
 }
 
-.form-control {
-    color: var(--input-text);
-    background-color: var(--input-bg);
-    border: 1px solid var(--input-border);
-    transition: var(--transition-smooth);
-}
-
-.form-control::placeholder,
-::-webkit-input-placeholder { color: var(--placeholder); opacity: 1; }
-::-ms-input-placeholder { color: var(--placeholder); }
-
-.form-control:focus {
-    color: var(--input-text);
-    border-color: var(--input-focus-border);
-    box-shadow: 0 0 0 0.15rem var(--input-focus-shadow);
-    outline: none;
-}
-
-/* Stronger, theme-aware form control rules to avoid Bootstrap or inherited overrides */
 .form-control,
+.form-select,
 input.form-control,
 textarea.form-control,
 select.form-control {
-    color: var(--input-text) !important;
-    background-color: var(--input-bg) !important;
-    border-color: var(--input-border) !important;
-    caret-color: var(--input-text) !important;
+    color: var(--input-text);
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-color: var(--input-border);
+    caret-color: var(--input-text);
+    box-shadow: none;
+    background-clip: padding-box;
+    transition: var(--transition-smooth);
+    color-scheme: light dark;
 }
 
-/* Placeholder styles with vendor prefixes */
-.form-control::placeholder { color: var(--placeholder) !important; opacity: 1 !important; }
-.form-control:-ms-input-placeholder { color: var(--placeholder) !important; }
-.form-control::-ms-input-placeholder { color: var(--placeholder) !important; }
-.form-control::-webkit-input-placeholder { color: var(--placeholder) !important; opacity: 1 !important; }
+.form-control::placeholder,
+textarea.form-control::placeholder,
+input.form-control::placeholder,
+select.form-control::placeholder {
+    color: var(--input-placeholder);
+    opacity: 1;
+}
 
-/* Focus / hover / active states */
+.form-control::-webkit-input-placeholder,
+textarea.form-control::-webkit-input-placeholder,
+input.form-control::-webkit-input-placeholder {
+    color: var(--input-placeholder);
+    opacity: 1;
+}
+
+.form-control:-ms-input-placeholder,
+textarea.form-control:-ms-input-placeholder,
+input.form-control:-ms-input-placeholder {
+    color: var(--input-placeholder);
+}
+
 .form-control:focus,
-.form-control:active {
-    color: var(--input-text) !important;
-    border-color: var(--input-focus-border) !important;
-    box-shadow: 0 0 0 0.3rem rgba(37, 99, 235, 0.15) !important;
+.form-control:active,
+.form-select:focus,
+textarea.form-control:focus,
+textarea.form-control:active,
+input.form-control:focus,
+input.form-control:active,
+select.form-control:focus,
+select.form-control:active {
+    color: var(--input-text);
+    background-color: var(--input-bg);
+    border-color: var(--input-focus);
+    box-shadow: var(--focus-outline);
+    outline: none;
 }
 
-/* Disabled fields */
 .form-control:disabled,
-.form-control[disabled] {
-    background-color: var(--bg-card) !important;
-    color: var(--placeholder) !important;
-    opacity: 1 !important;
+.form-control[disabled],
+.form-select:disabled,
+textarea.form-control:disabled,
+input.form-control:disabled,
+select.form-control:disabled {
+    background-color: var(--input-disabled-bg);
+    color: var(--input-disabled-text);
+    border-color: var(--input-border);
+    opacity: 1;
 }
 
-/* Autofill fixes for Chrome */
 input.form-control:-webkit-autofill,
 textarea.form-control:-webkit-autofill,
-select.form-control:-webkit-autofill {
-    -webkit-text-fill-color: var(--input-text) !important;
-    -webkit-box-shadow: 0 0 0px 1000px var(--input-bg) inset !important;
-    transition: background-color 5000s ease-in-out 0s !important;
+select.form-control:-webkit-autofill,
+input.form-control:-webkit-autofill:hover,
+input.form-control:-webkit-autofill:focus,
+textarea.form-control:-webkit-autofill:hover,
+textarea.form-control:-webkit-autofill:focus,
+select.form-control:-webkit-autofill:hover,
+select.form-control:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--input-text);
+    -webkit-box-shadow: 0 0 0px 1000px var(--input-bg) inset;
+    box-shadow: 0 0 0px 1000px var(--input-bg) inset;
+    caret-color: var(--input-text);
+    color: var(--input-text);
+    transition: background-color 5000s ease-in-out 0s;
 }
 
-/* Ensure textarea matches input styles */
-textarea.form-control { color: var(--input-text) !important; background-color: var(--input-bg) !important; border-color: var(--input-border) !important; }
+textarea.form-control {
+    color: var(--input-text);
+    background-color: var(--input-bg);
+    border-color: var(--input-border);
+    min-height: 120px;
+}
 
-textarea.form-control { min-height: 120px; }
+.form-select option,
+select.form-control option {
+    color: var(--input-option-text);
+    background-color: var(--input-option-bg);
+}
 
 .icon-circle i,
 .icon-circle svg { color: currentColor; }
@@ -374,25 +404,26 @@ textarea.form-control { min-height: 120px; }
 
 .avatar-group .avatar:first-child { margin-left: 0; }
 
-.bg-indigo { background-color: var(--secondary) !important; }
-.bg-cyan { background-color: var(--accent) !important; }
-.text-indigo { color: var(--secondary) !important; }
-.text-cyan { color: var(--accent) !important; }
+.bg-indigo { background-color: var(--secondary); }
+.bg-cyan { background-color: var(--accent); }
+.text-indigo { color: var(--secondary); }
+.text-cyan { color: var(--accent); }
 
-.bg-primary-subtle { background-color: var(--primary-subtle) !important; color: var(--primary) !important; }
-.bg-indigo-subtle { background-color: var(--secondary-subtle) !important; color: var(--secondary) !important; }
-.bg-cyan-subtle { background-color: var(--accent-subtle) !important; color: var(--accent) !important; }
-.bg-success-subtle { background-color: var(--success-subtle) !important; color: var(--success) !important; }
+.bg-primary-subtle { background-color: var(--primary-subtle); color: var(--primary); }
+.bg-indigo-subtle { background-color: var(--secondary-subtle); color: var(--secondary); }
+.bg-cyan-subtle { background-color: var(--accent-subtle); color: var(--accent); }
+.bg-success-subtle { background-color: var(--success-subtle); color: var(--success); }
 
 .category-card, .course-card, .instructor-card {
     background-color: var(--bg-card);
+    color: var(--text-slate-700);
     transition: var(--transition-smooth);
-    border: 1px solid var(--border-color) !important;
+    border: 1px solid var(--border-color);
 }
 
 .category-card:hover, .course-card:hover, .instructor-card:hover {
     transform: translateY(-6px);
-    box-shadow: var(--card-shadow-hover) !important;
+    box-shadow: var(--card-shadow-hover);
 }
 
 .course-thumb {
@@ -402,13 +433,14 @@ textarea.form-control { min-height: 120px; }
 
 .hero-card-glass {
     background: var(--glass-bg);
+    color: var(--text-slate-800);
     backdrop-filter: blur(16px);
     border: 1px solid var(--glass-border);
 }
 
 .custom-accordion .accordion-item {
     background-color: var(--bg-card);
-    border: 1px solid var(--border-color) !important;
+    border: 1px solid var(--border-color);
 }
 
 .custom-accordion .accordion-button {
