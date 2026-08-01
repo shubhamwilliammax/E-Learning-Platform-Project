@@ -26,18 +26,18 @@
     --text-slate-800: #F1F5F9;
     --text-slate-700: #E2E8F0;
     --text-slate-600: #CBD5E1;
-    --text-slate-500: #94A3B8;
-    --text-slate-400: #64748B;
-    --text-slate-300: #94A3B8;
+    --text-slate-500: #CBD5E1;
+    --text-slate-400: #94A3B8;
+    --text-slate-300: #CBD5E1;
     /* Form / input overrides for dark theme */
     --text-primary: var(--text-slate-900);
     --text-secondary: var(--text-slate-700);
     --label-color: var(--text-slate-700);
-    --placeholder: var(--text-slate-400);
+    --placeholder: #94A3B8;
     --input-bg: var(--bg-card);
     --input-border: var(--border-color);
     --input-text: var(--text-slate-900);
-    --input-placeholder: var(--text-slate-400);
+    --input-placeholder: #94A3B8;
     --input-focus: var(--primary);
     --input-focus-border: var(--primary);
     --input-focus-shadow: rgba(37, 99, 235, 0.2);
@@ -94,17 +94,8 @@
     color: var(--text-slate-300);
 }
 
-[data-theme="dark"] .text-white,
 [data-theme="dark"] .text-light {
-    color: var(--text-slate-900);
-}
-
-[data-theme="dark"] .text-white-50 {
-    color: rgba(248, 250, 252, 0.65);
-}
-
-[data-theme="dark"] .text-white-75 {
-    color: rgba(248, 250, 252, 0.85);
+    color: var(--text-slate-300);
 }
 
 [data-theme="dark"] .navbar-brand .text-slate-800,

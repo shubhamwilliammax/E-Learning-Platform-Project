@@ -25,12 +25,15 @@ body.drawer-open {
 }
 
 .text-white {
-    color: var(--text-slate-900) !important;
+    color: #ffffff !important;
 }
 
-.text-white-50,
+.text-white-50 {
+    color: rgba(255, 255, 255, 0.65) !important;
+}
+
 .text-white-75 {
-    color: var(--text-slate-300) !important;
+    color: rgba(255, 255, 255, 0.85) !important;
 }
 
 .mt-nav {
