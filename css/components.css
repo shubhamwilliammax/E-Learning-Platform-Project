@@ -1,4 +1,5 @@
 /* css/components.css */
+.navbar.nav-glass,
 .nav-glass {
     background: var(--glass-bg);
     backdrop-filter: blur(12px);
@@ -7,25 +8,49 @@
     transition: var(--transition-smooth);
 }
 
+.navbar .navbar-brand {
+    color: var(--text-slate-900);
+    transition: var(--transition-smooth);
+}
+
+.navbar .navbar-nav .nav-link,
+.navbar-nav .nav-link,
 .nav-link {
     color: var(--text-slate-700);
     position: relative;
-    padding: 0.5rem 0.75rem;
+    padding: 0.5rem 0.85rem;
+    font-weight: 500;
+    transition: var(--transition-smooth);
 }
 
-.nav-link.active, .nav-link:hover {
+.navbar .navbar-nav .nav-link:hover,
+.navbar .navbar-nav .nav-link:focus,
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus,
+.nav-link:hover,
+.nav-link:focus {
     color: var(--primary);
 }
 
+.navbar .navbar-nav .nav-link.active,
+.navbar-nav .nav-link.active,
+.nav-link.active {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.navbar .navbar-nav .nav-link.active::after,
+.navbar-nav .nav-link.active::after,
 .nav-link.active::after {
     content: '';
     position: absolute;
     bottom: 0;
-    left: 0.75rem;
-    right: 0.75rem;
-    height: 2px;
+    left: 0.85rem;
+    right: 0.85rem;
+    height: 2.5px;
     background-color: var(--primary);
     border-radius: 2px;
+    transition: var(--transition-smooth);
 }
 
 .mobile-menu-btn {
@@ -150,12 +175,13 @@
     justify-content: center;
     font-size: 1.05rem;
     color: var(--drawer-icon);
+    transition: var(--transition-smooth);
 }
 
 .drawer-link:hover,
 .drawer-link:focus-visible {
     background-color: var(--drawer-hover);
-    color: var(--text-slate-900);
+    color: var(--primary);
 }
 
 .drawer-link:hover i,
@@ -164,12 +190,12 @@
 }
 
 .drawer-link.active {
-    background-color: var(--drawer-active);
-    color: var(--primary);
+    background-color: var(--primary) !important;
+    color: #ffffff !important;
 }
 
 .drawer-link.active i {
-    color: var(--primary);
+    color: #ffffff !important;
 }
 
 .drawer-link:focus-visible {
@@ -199,14 +225,35 @@
 }
 
 .drawer-toggle-theme {
+    display: flex;
+    align-items: center;
     justify-content: space-between;
     padding: 0.9rem 1rem;
     color: var(--text-slate-900);
-    border-color: var(--border-color);
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    border-radius: 14px;
+    transition: var(--transition-smooth);
 }
 
+.drawer-toggle-theme span,
 .drawer-toggle-theme i {
-    color: var(--drawer-icon);
+    color: var(--drawer-text);
+    transition: var(--transition-smooth);
+}
+
+.drawer-toggle-theme:hover,
+.drawer-toggle-theme:focus-visible {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff !important;
+}
+
+.drawer-toggle-theme:hover span,
+.drawer-toggle-theme:hover i,
+.drawer-toggle-theme:focus-visible span,
+.drawer-toggle-theme:focus-visible i {
+    color: #ffffff !important;
 }
 
 .btn-icon {
