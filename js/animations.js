@@ -41,4 +41,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         observer.observe(statsSection);
     }
+
+    // Footer Fade-in Animation
+    const footer = document.querySelector('.footer-animate');
+    if (footer) {
+        const footerObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                footer.classList.add('footer-fade-in');
+                footerObserver.unobserve(footer);
+            }
+        }, { threshold: 0.1 });
+
+        footerObserver.observe(footer);
+    }
 });
